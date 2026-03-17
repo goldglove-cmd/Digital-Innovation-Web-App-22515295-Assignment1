@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your Habits</h2>
+
+{% if habits %}
+<ul>
+
+{% for habit in habits %}
+<li>
+
+<strong>{{ habit[1] }}</strong><br>
+
+Streak: 🔥 {{ habit[3] }} days
+
+<div class="progress-bar">
+    <div class="progress" style="width: {{ habit[3] * 10 }}%"></div>
+</div>
+
+<br>
+
+<a href="{{ url_for('complete_habit', habit_id=habit[0]) }}">Complete</a> |
+<a href="{{ url_for('edit_habit', habit_id=habit[0]) }}">Edit</a> |
+<a href="{{ url_for('delete_habit', habit_id=habit[0]) }}" onclick="return confirm('Delete this habit?')">Delete</a>
+
+</li>
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No habits yet.</p>
+
+{% endif %}
+
+<hr>
+
+<h3>Habit Progress</h3>
+
+<canvas id="habitChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const habitNames = JSON.parse('{{ habit_names | tojson | safe }}');
+const habitStreaks = JSON.parse('{{ habit_streaks | tojson | safe }}');
+
+const ctx = document.getElementById("habitChart");
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: habitNames,
+        datasets: [{
+            label: "Habit Streak",
+            data: habitStreaks,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}

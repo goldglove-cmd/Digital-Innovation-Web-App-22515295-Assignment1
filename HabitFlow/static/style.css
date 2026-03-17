@@ -1,0 +1,127 @@
+/* General page styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Navigation bar */
+nav {
+    background-color: #333;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* Main content area */
+.container {
+    width: 80%;
+    margin: auto;
+    margin-top: 30px;
+}
+
+
+/* Headings */
+h1, h2, h3 {
+    color: #333;
+}
+
+
+/* Habit list */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+
+/* Links */
+a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+
+/* Form inputs */
+input {
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.progress {
+    height: 12px;
+    background: #4CAF50;
+    border-radius: 10px;
+}
+
+
+/* Flash messages */
+.flash {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #e0f7fa;
+    border-left: 5px solid #00acc1;
+}
+
+
+/* Chart container */
+canvas {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
